@@ -27,6 +27,7 @@ const GeoMap: React.FC<GeoMapProps> = ({ data }) => {
   // Position map higher by shifting center coordinates northward
   const [position, setPosition] = useState({ coordinates: [0, -20], zoom: 1 });
   const [features, setFeatures] = useState<any[]>([]);
+  const geography = useMemo(() => ({ type: 'FeatureCollection' as const, features }), [features]);
 
   // Memoize the color scale for performance
   const colorScale = useMemo(() => {
@@ -133,7 +134,7 @@ const GeoMap: React.FC<GeoMapProps> = ({ data }) => {
           center={position.coordinates as [number, number]}
           onMoveEnd={handleMoveEnd}
         >
-          <Geographies geography={{ type: 'FeatureCollection', features }}>
+          <Geographies geography={geography}>
             {({ geographies }) => {
               // Debug geographies
               if (geographies.length === 0) {
@@ -151,16 +152,8 @@ const GeoMap: React.FC<GeoMapProps> = ({ data }) => {
                     fill={count ? colorScale(count) : "#D3D3D3"}
                     stroke="#FFFFFF"
                     strokeWidth={0.5}
-                    style={{
-                      default: { outline: "none" },
-                      hover: { 
-                        outline: "none", 
-                        fill: count ? "#4FC3F7" : "#D3D3D3",
-                        stroke: "#FFFFFF",
-                        strokeWidth: 1 
-                      },
-                      pressed: { outline: "none" }
-                    }}
+                    className={count ? 'hover:fill-[#4FC3F7] hover:stroke-1' : 'hover:stroke-1'}
+                    style={{ outline: 'none' }}
                   />
                 );
               });
